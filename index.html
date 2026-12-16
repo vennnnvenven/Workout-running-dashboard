@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1117"><title>My Gym Coach</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1117;color:#edf3f7;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:22px 17px;background:#142330;border-bottom:1px solid #2b3a47}.wrap{max-width:760px;margin:auto}h1{font-size:25px;margin:0 0 5px}h2{font-size:19px;margin:0 0 8px}.muted{color:#9fb0bd}.small{font-size:12px}main{padding:16px 12px 32px}.panel{background:#141e28;border:1px solid #2b3a47;border-radius:14px;padding:16px;margin:12px 0}.field{width:100%;padding:13px;border-radius:10px;border:1px solid #405363;background:#0d1720;color:#edf3f7;font-size:16px;margin:8px 0 12px}.btn{border:1px solid #48a4c9;border-radius:10px;background:#16445b;color:#fff;padding:12px 16px;font-weight:700;font-size:15px;width:100%}.secondary{background:#172430;border-color:#344654}.hidden{display:none!important}.status{padding:10px;border-radius:9px;background:#182b37;color:#b8d8e8;margin-top:12px;font-size:13px;overflow-wrap:anywhere}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.logout{width:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#101a23;border:1px solid #2b3a47;border-radius:12px;padding:14px}.stat strong{display:block;font-size:24px;color:#7dd3fc}.item{padding:12px 0;border-bottom:1px solid #2b3a47}.item:last-child{border:0}footer{text-align:center;color:#8394a1;font-size:11px;padding:18px}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1117;color:#edf3f7;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:22px 17px;background:#142330;border-bottom:1px solid #2b3a47}.wrap{max-width:760px;margin:auto}h1{font-size:25px;margin:0 0 5px}h2{font-size:19px;margin:0 0 8px}.muted{color:#9fb0bd}.small{font-size:12px}main{padding:16px 12px 32px}.panel{background:#141e28;border:1px solid #2b3a47;border-radius:14px;padding:16px;margin:12px 0}.field{width:100%;padding:13px;border-radius:10px;border:1px solid #405363;background:#0d1720;color:#edf3f7;font-size:16px;margin:8px 0 12px}.btn{border:1px solid #48a4c9;border-radius:10px;background:#16445b;color:#fff;padding:12px 16px;font-weight:700;font-size:15px;width:100%}.secondary{background:#172430;border-color:#344654}.hidden{display:none!important}.status{padding:10px;border-radius:9px;background:#182b37;color:#b8d8e8;margin-top:12px;font-size:13px;overflow-wrap:anywhere}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.logout{width:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#101a23;border:1px solid #2b3a47;border-radius:12px;padding:14px}.stat strong{display:block;font-size:24px;color:#7dd3fc}.item{padding:12px 0;border-bottom:1px solid #2b3a47}.item:last-child{border:0}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.tab{padding:12px 8px;border:1px solid #344654;border-radius:10px;background:#172430;color:#edf3f7;font-weight:700}.tab.active{background:#16445b;border-color:#48a4c9}.exercise{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #2b3a47}.exercise input{width:22px;height:22px;accent-color:#48a4c9;flex-shrink:0;margin-top:3px}.exercise strong{display:block;font-size:16px}.dose{color:#7dd3fc;font-weight:700;margin:3px 0}.coach{color:#b8c7d1;font-size:13px}.progress{height:8px;background:#263642;border-radius:8px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:#48a4c9;width:0}footer{text-align:center;color:#8394a1;font-size:11px;padding:18px}
 </style></head><body>
 <header><div class="wrap"><h1>My Gym Coach</h1><div class="muted">Private workout history · Running progress · Training dashboard</div></div></header>
 <main class="wrap">
 <section id="login" class="panel"><h2>Sign in to your private dashboard</h2><p class="muted small">Enter your email and we'll send a secure sign-in link. Your records are protected by Supabase Row Level Security.</p><label class="small muted" for="email">Email address</label><input id="email" class="field" type="email" autocomplete="email" placeholder="you@example.com"><button id="send" class="btn">Email me a sign-in link</button><div id="login-status" class="status hidden" role="status"></div></section>
 <section id="app" class="hidden"><div class="panel topline"><div><strong>Private dashboard</strong><div id="account" class="muted small"></div></div><button id="logout" class="btn secondary logout">Sign out</button></div>
 <div class="grid"><div class="stat"><strong id="sc">0</strong><span class="muted small">Gym sessions</span></div><div class="stat"><strong id="rc">0</strong><span class="muted small">Runs saved</span></div></div>
+<section class="panel"><h2>Workout checklist</h2><p class="muted small">Tick each exercise when finished. Record actual sets, reps and weights on Garmin.</p><div class="tabs"><button class="tab" data-split="Push">Push</button><button class="tab" data-split="Pull">Pull</button><button class="tab active" data-split="Legs">Legs</button></div><div class="topline"><strong id="workout-title">Leg Day</strong><span id="done-count" class="muted small">0 of 7 completed</span></div><div class="progress"><span id="progress-fill"></span></div><div id="checklist"></div><p id="workout-note" class="muted small"></p><button id="reset-checklist" class="btn secondary">Reset today's checklist</button></section>
 <section class="panel"><h2>Recent gym sessions</h2><div id="sessions" class="muted small">Loading…</div></section><section class="panel"><h2>Recent runs</h2><div id="runs" class="muted small">Loading…</div></section>
 <section class="panel"><h2>Coming next</h2><p class="muted small">Next we'll add workout entry/import, set-level history, Garmin activity import and coaching recommendations. Personal workout history is not embedded in this public website.</p></section></section>
 <footer>Private records load only after sign-in. No service-role secret is used in this public page.</footer></main>
@@ -21,6 +22,58 @@ async function load(){const [a,b]=await Promise.all([sb.from("training_sessions"
 $("sc").textContent=a.error?"—":a.data.length;$("rc").textContent=b.error?"—":b.data.length;
 $("sessions").innerHTML=a.error?"Unable to load sessions: "+esc(a.error.message):a.data.length?a.data.map(x=>'<div class="item"><strong>'+esc(x.title||x.split||"Gym session")+'</strong><div class="muted small">'+date(x.session_date)+'</div></div>').join(""):"No gym sessions saved yet.";
 $("runs").innerHTML=b.error?"Unable to load runs: "+esc(b.error.message):b.data.length?b.data.map(x=>'<div class="item"><strong>'+esc(x.activity_type||"Run")+'</strong><div class="muted small">'+date(x.activity_date)+' · '+(x.distance_km==null?"—":esc(x.distance_km)+" km")+'</div></div>').join(""):"No running activities saved yet."}
+
+const plans={
+Push:{title:"Push Day",note:"Keep 2–3 reps in reserve. Use controlled reps and avoid grinding to failure.",items:[
+["Bench Press","3 × 6–10","Choose a load that leaves 2–3 reps in reserve."],
+["Incline Bench Press","3 × 8–12","Controlled lowering; stop before form breaks."],
+["Barbell Shoulder Press","3 × 8–10","Brace and avoid excessive back arch."],
+["Single-Arm Landmine Press","3 × 8–12 per side","Smooth press; keep ribs down."],
+["Lateral Raises","3 × 12–15","Light, controlled reps; no swinging."],
+["Cable Triceps Pushdown","3 × 10–15","Keep elbows steady."]]},
+Pull:{title:"Pull Day",note:"Keep 2–3 reps in reserve. Prioritize clean technique, especially on deadlifts.",items:[
+["Deadlift","3 × 5–8","Moderate effort; stop if position or bracing deteriorates."],
+["Lat Pulldown","3 × 8–12","Pull smoothly toward upper chest."],
+["Wide-Grip Seated Cable Row","3 × 8–12","Pause briefly with shoulder blades controlled."],
+["Straight-Arm Pulldown","3 × 10–15","Keep arms long and torso stable."],
+["Kneeling Single-Arm Row","3 × 8–12 per side","Avoid rotating the torso."],
+["Face Pull","3 × 12–15","Pull toward face with control."],
+["Biceps Curl","3 × 8–12","No body swing."]]},
+Legs:{title:"Leg Day",note:"Protect your patellar tendon: follow your PT's guidance, use a comfortable range, and reduce or stop any movement that increases symptoms. Keep 2–3 reps in reserve.",items:[
+["Barbell Back Squat","3 × 6–8 · conservative load","Use a comfortable range; do not chase heavier weight today."],
+["Pistol Squat to Low Bench","2 × 6–8 per leg · bodyweight","Lower for 3 seconds, pause 1 second, then rise with controlled intent. No bouncing."],
+["Hip Thrust","3 × 8–12 · moderate load","Controlled reps; avoid overextending the lower back."],
+["Single-Leg RDL Fly","2 × 10 per leg","Hinge slowly and keep hips level."],
+["Hip Adductor Machine","2 × 12–15","Controlled range; no jerking."],
+["Single-Leg Calf Raise","3 × 12–15 per leg","Pause at the top and lower slowly."],
+["Wall Sit","2 × 30–45 seconds","Use only a knee angle and duration tolerated under your PT plan."]]}
+};
+let selectedSplit="Legs";
+const checklistKey="gym-checklist-"+new Date().toISOString().slice(0,10);
+let checks=JSON.parse(localStorage.getItem(checklistKey)||"{}");
+function updateProgress(){
+ const total=plans[selectedSplit].items.length;
+ const done=plans[selectedSplit].items.filter((_,i)=>checks[selectedSplit+"-"+i]).length;
+ $("done-count").textContent=done+" of "+total+" completed";
+ $("progress-fill").style.width=(done/total*100)+"%";
+}
+function renderChecklist(){
+ const p=plans[selectedSplit];
+ $("workout-title").textContent=p.title;
+ $("workout-note").textContent=p.note;
+ document.querySelectorAll("[data-split]").forEach(b=>b.classList.toggle("active",b.dataset.split===selectedSplit));
+ $("checklist").innerHTML=p.items.map((it,i)=>'<label class="exercise"><input type="checkbox" data-check="'+i+'" '+(checks[selectedSplit+"-"+i]?"checked":"")+'><span><strong>'+esc(it[0])+'</strong><div class="dose">'+esc(it[1])+'</div><div class="coach">'+esc(it[2])+'</div></span></label>').join("");
+ $("checklist").querySelectorAll("[data-check]").forEach(el=>el.addEventListener("change",()=>{
+  checks[selectedSplit+"-"+el.dataset.check]=el.checked;
+  localStorage.setItem(checklistKey,JSON.stringify(checks));
+  updateProgress();
+ }));
+ updateProgress();
+}
+document.querySelectorAll("[data-split]").forEach(b=>b.addEventListener("click",()=>{selectedSplit=b.dataset.split;renderChecklist()}));
+$("reset-checklist").onclick=()=>{plans[selectedSplit].items.forEach((_,i)=>delete checks[selectedSplit+"-"+i]);localStorage.setItem(checklistKey,JSON.stringify(checks));renderChecklist()};
+renderChecklist();
+
 function show(s){if(s){$("login").classList.add("hidden");$("app").classList.remove("hidden");$("account").textContent=s.user.email||"Signed in";load()}else{$("app").classList.add("hidden");$("login").classList.remove("hidden")}}
 $("send").onclick=async()=>{let email=$("email").value.trim();if(!email)return note("Enter your email address.",true);$("send").disabled=true;let {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:site,shouldCreateUser:false}});$("send").disabled=false;if(error)note(error.message,true);else note("Sign-in link sent. Open the email on this device and tap the link.")};
 $("logout").onclick=async()=>{let {error}=await sb.auth.signOut();if(error)alert(error.message);else show(null)};
