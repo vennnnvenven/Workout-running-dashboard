@@ -10,7 +10,7 @@
 <div class="grid"><div class="stat"><strong id="sc">0</strong><span class="muted small">Gym sessions</span></div><div class="stat"><strong id="rc">0</strong><span class="muted small">Runs saved</span></div></div>
 <section class="panel"><h2>Workout checklist</h2><p class="muted small">Tick each exercise when finished. Record actual sets, reps and weights on Garmin.</p><div class="tabs"><button class="tab" data-split="Push">Push</button><button class="tab" data-split="Pull">Pull</button><button class="tab active" data-split="Legs">Legs</button></div><div class="topline"><strong id="workout-title">Leg Day</strong><span id="done-count" class="muted small">0 of 7 completed</span></div><div class="progress"><span id="progress-fill"></span></div><div id="checklist"></div><p id="workout-note" class="muted small"></p><button id="reset-checklist" class="btn secondary">Reset today's checklist</button></section>
 <section class="panel"><h2>Recent gym sessions</h2><div id="sessions" class="muted small">Loading…</div></section><section class="panel"><h2>Recent runs</h2><div id="runs" class="muted small">Loading…</div></section>
-<section class="panel"><h2>Coming next</h2><p class="muted small">Next we'll add workout entry/import, set-level history, Garmin activity import and coaching recommendations. Personal workout history is not embedded in this public website.</p></section></section>
+<section class="panel"><h2>Next Week · Dec 21–27</h2><p class="muted small">Strength split and running outline. Follow your updated Garmin Coach sessions if the schedule adapts.</p><div class="item"><strong>Mon, Dec 21 — Push Day</strong><div class="muted small">Bench, incline bench, shoulder press, landmine press, lateral raises, triceps pushdown.</div></div><div class="item"><strong>Tue, Dec 22 — Garmin quality run</strong><div class="muted small">Follow the duration and workout shown in Garmin Coach.</div></div><div class="item"><strong>Wed, Dec 23 — Leg Day</strong><div class="muted small">Back squat, hip thrust, single-leg RDL fly, hip abductor machine, cable hip lateral raise, single-leg calf raise, wall sit.</div></div><div class="item"><strong>Thu, Dec 24 — Garmin easy/base run</strong><div class="muted small">Keep it easy and recovery-led.</div></div><div class="item"><strong>Fri, Dec 25 — Pull Day</strong><div class="muted small">Deadlift, lat pulldown, seated cable row, straight-arm pulldown, single-arm row, face pull, biceps curl.</div></div><div class="item"><strong>Sat, Dec 26 — Rest / gentle recovery</strong></div><div class="item"><strong>Sun, Dec 27 — Garmin long run</strong><div class="muted small">Follow Garmin's updated duration; don't force distance if tendon symptoms or recovery are poor.</div></div><p class="muted small">Balance reassessment reminder: compare both legs with controlled movements; observe foot/ankle stability, knee control, hip/pelvis movement and whole-body balance. Don't assume a diagnosis or leg-length cause. Follow your physical therapist's guidance.</p></section></section>
 <footer>Private records load only after sign-in. No service-role secret is used in this public page.</footer></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const sb=window.supabase.createClient("https://dhespshnubgthpkohucc.supabase.co","sb_publishable_vD2Tj1-HvFW-wGalBSIN6A_sKsO2w8c",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -39,14 +39,14 @@ Pull:{title:"Pull Day",note:"Keep 2–3 reps in reserve. Prioritize clean techni
 ["Kneeling Single-Arm Row","3 × 8–12 per side","Avoid rotating the torso."],
 ["Face Pull","3 × 12–15","Pull toward face with control."],
 ["Biceps Curl","3 × 8–12","No body swing."]]},
-Legs:{title:"Leg Day",note:"Protect your patellar tendon: follow your PT's guidance, use a comfortable range, and reduce or stop any movement that increases symptoms. Keep 2–3 reps in reserve.",items:[
-["Barbell Back Squat","3 × 6–8 · target 60 kg","Previous session: 60×10, 70×8, 70×8. Use 60 kg today and keep 2–3 reps in reserve."],
-["Pistol Squat to Low Bench","2 × 6–8 per leg · bodyweight","Lower for 3 seconds, pause 1 second, then rise with controlled intent. No bouncing."],
-["Hip Thrust","3 × 8–12 · moderate load","No confirmed previous load recorded. Choose a load that leaves 2–3 reps in reserve."],
-["Single-Leg RDL Fly","2 × 10 per leg · target 10 kg","Previous reference: 10 kg × 10 × 3. Use 10 kg with controlled balance."],
-["Hip Adductor Machine","2 × 12–15 · target 15–20 kg","Previous reference: 15–20 kg × 10. Use a controlled range."],
-["Single-Leg Calf Raise","3 × 12–15 per leg · 10 kg each hand","Previous reference: 10 kg dumbbell in each hand. Pause at the top and lower slowly."],
-["Wall Sit","2 × 30–45 seconds","Use only a knee angle and duration tolerated under your PT plan."]]}
+Legs:{title:"Leg Day · Dec 23",note:"Protect your patellar tendon and follow your physical therapist's guidance. Keep 2–3 reps in reserve. Pistol squats are temporarily paused while we reassess single-leg balance. Do not add explosive high-knee drives until your PT clears them.",items:[
+["Barbell Back Squat","3 × 8 · trial 65 kg","Previous session: 60 kg × 8 × 3 felt very easy with good depth. Try 65 kg only if form stays clean, symptoms remain settled and 2–3 reps are still in reserve; otherwise stay at 60 kg."],
+["Hip Thrust","3 × 8–12 · 50 kg","Previous: 50 kg × 8, 8, 10. Keep 50 kg and build toward 3 × 10–12 before increasing load."],
+["Single-Leg RDL Fly","2 × 8–10 per leg · 10 kg","Previous: 10 kg × 8, 9, 8. Prioritize balance and control; omit the explosive high-knee drive for now."],
+["Hip Abductor Machine","2 × 10–12 · 20 kg","Previous: 20 kg × 10, 12. Controlled range; keep separate from cable hip lateral raises."],
+["Cable Hip Lateral Raise (Hip Abduction)","2 × 12 · 12 kg","Previous: 12 kg × 12 × 2. Keep torso and pelvis steady."],
+["Single-Leg Calf Raise","3 × 10–12 per leg · 10 kg each hand","Previous: 10 kg dumbbell in each hand × 10 × 3. Pause at the top and lower slowly."],
+["Wall Sit","2 × 30 seconds","Previous: 30 seconds × 2 with medicine ball at back. Use a PT-tolerated knee angle."]]}
 };
 let selectedSplit="Legs";
 const checklistKey="gym-checklist-"+new Date().toISOString().slice(0,10);
