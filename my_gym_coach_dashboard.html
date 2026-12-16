@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1117"><title>My Gym Coach</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1117;color:#edf3f7;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 17px 16px;background:#142330;border-bottom:1px solid #2b3a47}.wrap{max-width:760px;margin:auto}h1{font-size:25px;margin:0 0 5px}h2{font-size:19px;margin:0}.muted{color:#9fb0bd}.small{font-size:12px}
+nav{display:flex;gap:8px;padding:12px;position:sticky;top:0;background:#0b1117;z-index:4}.tab{flex:1;border:1px solid #344654;border-radius:12px;background:#172430;color:#edf3f7;padding:13px 5px;font-size:15px;font-weight:700}.tab.active{background:#16445b;border-color:#48a4c9}
+main{padding:0 12px 30px}.intro,.exercise,.panel{background:#141e28;border:1px solid #2b3a47;border-radius:14px;padding:14px;margin:10px 0}.today{display:inline-block;background:#174b37;color:#baf4d0;border-radius:20px;padding:4px 9px;font-size:12px;font-weight:700;margin-bottom:8px}
+.exercise{display:flex;gap:12px;align-items:flex-start}.tick{width:25px;height:25px;flex:none;accent-color:#4ade80;margin-top:3px}.content{flex:1;min-width:0}.name{font-size:16px;font-weight:750}.target{color:#7dd3fc;font-weight:700;margin-top:4px}.prev{font-size:13px;color:#bac8d2;margin-top:5px}.coach{font-size:13px;color:#d4e3ec;margin-top:7px}.tag{font-size:11px;color:#a9b8c3;border:1px solid #3b4d5c;border-radius:6px;padding:2px 6px;display:inline-block;margin-top:7px}
+.progress{font-size:13px;color:#a9b8c3;margin:8px 2px}.panel p{font-size:13px;color:#c4d0d8;margin:6px 0}.panel ul{padding-left:18px;margin:8px 0}.panel li{font-size:13px;color:#c4d0d8;margin:5px 0}
+.actions{display:flex;gap:8px;margin:12px 0}.actions button{flex:1;padding:11px;border:1px solid #344654;border-radius:10px;background:#172430;color:#edf3f7;font-weight:650}
+footer{text-align:center;color:#8394a1;font-size:11px;padding:18px}
+@media(max-width:390px){header{padding:18px 14px}.exercise{padding:12px}.name{font-size:15px}.target{font-size:14px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>My Gym Coach</h1><div class="muted">Workout checklist · Previous performance · Today's prescription</div><p class="small muted">Tick each exercise when finished. Record actual sets, reps and weights on your Garmin watch.</p></div></header>
+<nav class="wrap" aria-label="Workout split">
+<button class="tab" data-day="push">Push</button><button class="tab" data-day="pull">Pull</button><button class="tab active" data-day="legs">Legs</button>
+</nav>
+<main class="wrap">
+<section class="intro"><div class="today" id="todaylabel">TODAY'S SESSION</div><h2 id="title">Leg Day</h2><p class="muted small" id="subtitle">Recommended session · December 16, 2026</p><div class="progress" id="progress">0 of 7 exercises completed</div></section>
+<div id="list"></div>
+<div class="actions"><button id="reset">Reset checklist</button><button id="clear">Clear all checkmarks</button></div>
+<section class="panel"><h2>Training notes</h2><ul><li>Use the recommended load as a guide, not a target you must force.</li><li>Keep roughly 2–3 reps in reserve on strength exercises.</li><li>For patellar tendon rehab, follow your PT's loading guidance and monitor symptoms during the session and the following morning.</li><li>Garmin is where you record actual exercise sets, reps and weights. This page is your workout guide, not a Garmin sync.</li></ul></section>
+<section class="panel"><h2>How progression works</h2><p>After your workout, I'll retrieve the strength activity from Garmin where available, compare it with the previous session, and update the next recommended reps or load. If Garmin misses or mislabels a set, you can correct me.</p></section>
+</main><footer>Checklist status is saved in this browser on this device.</footer>
+<script>
+const plans={
+push:{title:"Push Day",date:"Previous session: December 14, 2026",items:[
+{name:"Bench Press",target:"3 working sets · 30 kg × 10 / 35 kg × 10 / 40 kg × 7",prev:"Previous: 30×10, 35×10, 40×7 kg.",tip:"Today: repeat these loads with clean technique. Aim to bring the 40 kg set to 8 reps before increasing weight."},
+{name:"Incline Bench Press",target:"3 × 8–10 · 20 kg",prev:"Previous: 20 kg × 10, 10, 7.",tip:"Today: stay at 20 kg; aim to add a rep to the final set without grinding."},
+{name:"Barbell Shoulder Press",target:"3 × 8–10 · 20 kg",prev:"Previous: 20 kg × 10, 10, 9.",tip:"Today: repeat 20 kg and aim for 10 reps on the final set if form stays strict."},
+{name:"Single-Arm Landmine Press",target:"3 sets · 10 reps per side · 20 kg plates previously",prev:"Previous: 20 kg plates, 10 reps per side; exact total bar load not confirmed.",tip:"Today: repeat the same setup and record each side consistently."},
+{name:"Lateral Raises",target:"3 × 10–12 · 5 kg",prev:"Previous: 5 kg × 10 × 3.",tip:"Today: use 5 kg and build toward 12 controlled reps."},
+{name:"Cable Triceps Pushdown",target:"3 × 10–12 · 10 kg starting point",prev:"Previous: 10 kg; reps not confirmed.",tip:"Today: keep 10 kg if strict; record actual reps on Garmin."}
+]},
+pull:{title:"Pull Day",date:"Previous session: December 11, 2026",items:[
+{name:"Barbell Deadlift",target:"3 working sets · 60 / 60 / 70 kg starting reference",prev:"Previous: 60×10, 60×10, 70×7.",tip:"Today: repeat only if recovered; leave 2–3 reps in reserve. Don't chase a heavier top set before Sunday's long run."},
+{name:"Lat Pulldown",target:"3 × 7–9 · 46 kg",prev:"Previous: 46 kg × 8, 7, 7.",tip:"Today: stay at 46 kg and build reps gradually."},
+{name:"Wide-Grip Seated Cable Row",target:"3 × 10–12 · 31–32.5 kg",prev:"Previous: 31×11, 32×10, 32.5×10.",tip:"Today: repeat with strict torso position; aim for consistent reps."},
+{name:"Straight-Arm Cable Pulldown",target:"3 × 10–12 · 15 kg",prev:"Previous: 15 kg × 10 × 3.",tip:"Today: aim for 11–12 controlled reps if available."},
+{name:"Kneeling Single-Arm Row",target:"3 working sets · choose a consistent load for 8–10 reps per side",prev:"Previous: 20×10, 30×7, 25×8; reps were per side.",tip:"Today: avoid large load jumps between sets; prioritize repeatable form."},
+{name:"Face Pull",target:"3 × 10–12 · 25 kg",prev:"Previous: 25 kg × 10 × 3.",tip:"Today: build toward 12 clean reps."},
+{name:"Biceps Curl",target:"3 working sets · 15–20 kg reference",prev:"Previous: 15×10, 20×10, 20×10.",tip:"Today: repeat if strict; don't swing to complete reps."}
+]},
+legs:{title:"Leg Day",date:"Previous session: December 9, 2026 · Today's plan: December 16, 2026",items:[
+{name:"Barbell Back Squat",target:"3 × 6–8 · start around 60 kg",prev:"Previous: 60×10, 70×8, 70×8 kg.",tip:"Today: use 60 kg as the conservative starting load. Don't automatically chase 70 kg; keep 2–3 reps in reserve and use a comfortable range."},
+{name:"Pistol Squat to Low Bench",target:"2 × 6–8 per leg · bodyweight",prev:"Previous: bodyweight pistol squats; exact reps/load not confirmed.",tip:"Today: lower for 3 seconds, pause 1 second, then rise with fast but controlled intent. No bouncing off the bench. Reduce depth if tendon symptoms increase."},
+{name:"Hip Thrust",target:"3 × 8–12 · moderate load, 2–3 reps in reserve",prev:"No confirmed previous hip-thrust performance.",tip:"Today: choose a manageable load; don't guess a weight. Pause at the top without overextending your lower back."},
+{name:"Single-Leg RDL Fly",target:"2 × 10 per leg · 10 kg starting point",prev:"Previous: 10 kg × 10 × 3 per leg.",tip:"Today: reduce to 2 sets to manage total fatigue alongside Friday deadlifts."},
+{name:"Hip Adductor Machine",target:"2 × 12–15 · 15–20 kg",prev:"Previous: 15 kg × 10, 15 kg × 10, 20 kg × 10.",tip:"Today: use a smooth range; choose 15 kg if you need to prioritize control and reps."},
+{name:"Single-Leg Calf Raise",target:"3 × 12–15 per leg · controlled load",prev:"Previous: 10 kg dumbbell in each hand; exact reps not confirmed.",tip:"Today: full comfortable range, pause at the top, slow lowering."},
+{name:"Wall Sit",target:"2 × 30–45 seconds · comfortable knee angle",prev:"Previous: 30 seconds × 3.",tip:"Today: keep this within your PT's prescribed pain-monitoring range. Don't force a deep knee angle."}
+]}
+};
+let current="legs";let checks={};try{checks=JSON.parse(localStorage.getItem("myGymCoachChecks")||"{}")}catch(e){}
+function save(){localStorage.setItem("myGymCoachChecks",JSON.stringify(checks))}
+function render(){let p=plans[current];document.getElementById("title").textContent=p.title;document.getElementById("subtitle").textContent=p.date;document.querySelectorAll("[data-day]").forEach(b=>b.classList.toggle("active",b.dataset.day===current));let root=document.getElementById("list");root.innerHTML="";
+p.items.forEach((it,i)=>{let id=current+"-"+i,card=document.createElement("section");card.className="exercise";let cb=document.createElement("input");cb.type="checkbox";cb.className="tick";cb.checked=!!checks[id];cb.setAttribute("aria-label","Complete "+it.name);cb.onchange=()=>{checks[id]=cb.checked;save();progress()};let c=document.createElement("div");c.className="content";c.innerHTML="<div class='name'>"+it.name+"</div><div class='target'>"+it.target+"</div><div class='prev'><b>Previous:</b> "+it.prev.replace(/^Previous: /,"")+"</div><div class='coach'><b>Today's coaching note:</b> "+it.tip+"</div>";card.append(cb,c);root.append(card)});progress()}
+function progress(){let p=plans[current],n=p.items.filter((_,i)=>checks[current+"-"+i]).length;document.getElementById("progress").textContent=n+" of "+p.items.length+" exercises completed"}
+document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{current=b.dataset.day;render()});
+document.getElementById("reset").onclick=()=>{plans[current].items.forEach((_,i)=>delete checks[current+"-"+i]);save();render()};
+document.getElementById("clear").onclick=()=>{if(confirm("Clear all checklist marks for Push, Pull and Legs?")){checks={};save();render()}};
+render();
+</script></body></html>
