@@ -97,7 +97,7 @@ document.querySelectorAll("[data-split]").forEach(b=>b.addEventListener("click",
 $("reset-run-checklist").onclick=()=>{runChecks={};localStorage.setItem(runWeekKey,JSON.stringify(runChecks));renderRunning()};
 renderRunning();
 function show(s){if(s){$("login").classList.add("hidden");$("app").classList.remove("hidden");$("account").textContent=s.user.email||"Signed in";load()}else{$("app").classList.add("hidden");$("login").classList.remove("hidden")}}
-$("send").onclick=async()=>{let email=$("email").value.trim();if(!email)return note("Enter your email address.",true);if(!sb)return note("The sign-in service did not load. Check your internet connection, then refresh this page and try again.",true);$("send").disabled=true;try{let {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:site,shouldCreateUser:false}});if(error)note(error.message,true);else note("Sign-in link sent. Open the email on this device and tap the link.")}catch(e){note("Sign-in could not start: "+(e.message||"Please refresh and try again."),true)}finally{$("send").disabled=false}};
+
 $("logout").onclick=async()=>{let {error}=await sb.auth.signOut();if(error)alert(error.message);else show(null)};
 if(sb){sb.auth.onAuthStateChange((e,s)=>show(s));sb.auth.getSession().then(({data,error})=>{if(error)note(error.message,true);show(data.session)}).catch(e=>note("Could not check your sign-in session: "+e.message,true))}else{note("Sign-in service did not load. Check your internet connection, then refresh this page.",true)}
 </script></body></html>
