@@ -5,7 +5,7 @@
 </style></head><body>
 <header><div class="wrap"><h1>My Gym Coach</h1><div class="muted">Private workout history · Running progress · Training dashboard</div></div></header>
 <main class="wrap">
-<section id="login" class="panel"><h2>Sign in to your private dashboard</h2><p class="muted small">Enter your email and we'll send a secure sign-in link. Your records are protected by Supabase Row Level Security.</p><label class="small muted" for="email">Email address</label><input id="email" class="field" type="email" autocomplete="email" placeholder="you@example.com"><button id="send" class="btn">Email me a sign-in link</button><div id="login-status" class="status hidden" role="status"></div></section>
+<section id="login" class="panel"><h2>Sign in to your private dashboard</h2><p class="muted small">Enter your email and we'll send a six-digit verification code. Your records are protected by Supabase Row Level Security.</p><label class="small muted" for="email">Email address</label><input id="email" class="field" type="email" autocomplete="email" placeholder="you@example.com"><button id="send" class="btn">Email me a sign-in code</button><div id="code-area" class="hidden"><label class="small muted" for="otp-code">Six-digit code</label><input id="otp-code" class="field" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456"><button id="verify-code" class="btn">Verify code and sign in</button><button id="resend-code" class="btn secondary" style="margin-top:8px">Send a new code</button></div><div id="login-status" class="status hidden" role="status"></div></section>
 <section id="app" class="hidden"><div class="panel topline"><div><strong>Private dashboard</strong><div id="account" class="muted small"></div></div><button id="logout" class="btn secondary logout">Sign out</button></div>
 <div class="grid"><div class="stat"><strong id="sc">0</strong><span class="muted small">Gym sessions</span></div><div class="stat"><strong id="rc">0</strong><span class="muted small">Runs saved</span></div></div>
 <section class="panel"><h2>Workout checklist</h2><p class="muted small">Tick each exercise when finished. Record actual sets, reps and weights on Garmin.</p><div class="tabs"><button class="tab" data-split="Push">Push</button><button class="tab" data-split="Pull">Pull</button><button class="tab active" data-split="Legs">Legs</button><button class="tab" data-view="running">Running</button></div><div id="gym-checklist-view"><div class="topline"><strong id="workout-title">Leg Day</strong><span id="done-count" class="muted small">0 of 7 completed</span></div><div class="progress"><span id="progress-fill"></span></div><div id="checklist"></div><p id="workout-note" class="muted small"></p><button id="reset-checklist" class="btn secondary">Reset today's checklist</button></div><div id="running-view" class="hidden"><div class="topline"><strong>Running Plan · Dec 15–21</strong><span id="run-done-count" class="muted small">0 of 3 completed</span></div><p class="muted small">Weekly run checklist based on your current Garmin Coach schedule. Tick a session after completing it. Your ticks are saved on this browser and are separate from gym checklists.</p><div class="progress"><span id="run-progress-fill"></span></div><div id="run-checklist"></div><p class="muted small">Long-run guidance: Garmin lists 100 minutes (about 15 km). Given your recent 13 km run and tendon recovery, do not force 15 km; adjust to recovery and your physical therapist's guidance. Friday recovery run is optional only if you feel recovered.</p><button id="reset-run-checklist" class="btn secondary">Reset running checklist</button></div></section>
@@ -13,26 +13,7 @@
 <section class="panel"><h2>Next Week · Dec 21–27</h2><p class="muted small">Strength split and running outline. Follow your updated Garmin Coach sessions if the schedule adapts.</p><div class="item"><strong>Mon, Dec 21 — Push Day</strong><div class="muted small">Bench, incline bench, shoulder press, landmine press, lateral raises, triceps pushdown.</div></div><div class="item"><strong>Tue, Dec 22 — Garmin quality run</strong><div class="muted small">Follow the duration and workout shown in Garmin Coach.</div></div><div class="item"><strong>Wed, Dec 23 — Leg Day</strong><div class="muted small">Back squat, hip thrust, single-leg RDL fly, hip abductor machine, cable hip lateral raise, single-leg calf raise, wall sit.</div></div><div class="item"><strong>Thu, Dec 24 — Garmin easy/base run</strong><div class="muted small">Keep it easy and recovery-led.</div></div><div class="item"><strong>Fri, Dec 25 — Pull Day</strong><div class="muted small">Deadlift, lat pulldown, seated cable row, straight-arm pulldown, single-arm row, face pull, biceps curl.</div></div><div class="item"><strong>Sat, Dec 26 — Rest / gentle recovery</strong></div><div class="item"><strong>Sun, Dec 27 — Garmin long run</strong><div class="muted small">Follow Garmin's updated duration; don't force distance if tendon symptoms or recovery are poor.</div></div><p class="muted small">Balance reassessment reminder: compare both legs with controlled movements; observe foot/ankle stability, knee control, hip/pelvis movement and whole-body balance. Don't assume a diagnosis or leg-length cause. Follow your physical therapist's guidance.</p></section></section>
 <footer>Private records load only after sign-in. No service-role secret is used in this public page.</footer></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(function(){
- const button=document.getElementById("send"),email=document.getElementById("email"),status=document.getElementById("login-status");
- if(!button||!email||!status)return;
- button.addEventListener("click",async function(){
-  const address=email.value.trim();
-  status.classList.remove("hidden");
-  if(!address){status.textContent="Enter your email address.";return;}
-  if(!window.supabase){status.textContent="Sign-in service did not load. Refresh the page and try again.";return;}
-  button.disabled=true;status.textContent="Sending your secure sign-in link…";
-  try{
-   const client=window.supabase.createClient("https://dhespshnubgthpkohucc.supabase.co","sb_publishable_vD2Tj1-HvFW-wGalBSIN6A_sKsO2w8c",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
-   const {error}=await client.auth.signInWithOtp({email:address,options:{emailRedirectTo:"https://vennnnvenven.github.io/Workout-running-dashboard/",shouldCreateUser:false}});
-   if(error)throw error;
-   status.textContent="Sign-in link sent. Open the newest email in this same browser.";
-  }catch(error){status.textContent="Sign-in error: "+(error.message||String(error));}
-  finally{button.disabled=false;}
- });
-})();
-</script>
+
 <script>
 const sb=window.supabase?.createClient?.("https://dhespshnubgthpkohucc.supabase.co","sb_publishable_vD2Tj1-HvFW-wGalBSIN6A_sKsO2w8c",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}})||null;
 const $=id=>document.getElementById(id),site="https://vennnnvenven.github.io/Workout-running-dashboard/";
@@ -119,6 +100,37 @@ function show(s){if(s){$("login").classList.add("hidden");$("app").classList.rem
 $("logout").onclick=async()=>{let {error}=await sb.auth.signOut();if(error)alert(error.message);else show(null)};
 if(sb){
  let receivedSessionEvent=false;
+ let pendingEmail="";
+ const sendCode=async()=>{
+  const address=$("email").value.trim();
+  if(!address){note("Enter your email address.",true);return;}
+  pendingEmail=address;
+  const button=$("send");button.disabled=true;note("Sending your six-digit code…");
+  try{
+   const {error}=await sb.auth.signInWithOtp({email:address,options:{shouldCreateUser:false}});
+   if(error)throw error;
+   $("code-area").classList.remove("hidden");
+   $("otp-code").focus();
+   note("Code sent. Check your inbox and enter the six digits here. Do not click an email link.");
+  }catch(error){note("Could not send code: "+(error.message||String(error)),true);}
+  finally{button.disabled=false;}
+ };
+ $("send").addEventListener("click",sendCode);
+ $("resend-code").addEventListener("click",sendCode);
+ $("verify-code").addEventListener("click",async()=>{
+  const token=$("otp-code").value.trim();
+  if(!pendingEmail){note("Enter your email and request a code first.",true);return;}
+  if(!/^\\d{6}$/.test(token)){note("Enter the six-digit code from your email.",true);return;}
+  const button=$("verify-code");button.disabled=true;note("Verifying your code…");
+  try{
+   const {data,error}=await sb.auth.verifyOtp({email:pendingEmail,token,type:"email"});
+   if(error)throw error;
+   if(data.session){show(data.session);note("You're signed in.");}
+   else note("Code verified, but no session was returned. Please try again.",true);
+  }catch(error){note("Code verification failed: "+(error.message||String(error)),true);}
+  finally{button.disabled=false;}
+ });
+ $("otp-code").addEventListener("input",()=>{$("otp-code").value=$("otp-code").value.replace(/\\D/g,"").slice(0,6)});
  sb.auth.onAuthStateChange((event,session)=>{
   if(session){receivedSessionEvent=true;show(session);}
   else if(event==="SIGNED_OUT"){receivedSessionEvent=true;show(null);}
