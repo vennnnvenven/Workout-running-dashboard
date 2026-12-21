@@ -14,9 +14,7 @@
 <footer>Private records load only after sign-in. No service-role secret is used in this public page.</footer></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(()=>{const button=document.getElementById("send"),email=document.getElementById("email"),status=document.getElementById("login-status");if(!button||!email||!status)return;button.addEventListener("click",async()=>{status.classList.remove("hidden");status.style.color="#b8d8e8";status.textContent="Button tapped. Starting sign-in…";if(!window.supabase){status.style.color="#ffb4ab";status.textContent="The sign-in library did not load. Please check your connection and refresh.";return;}const address=email.value.trim();if(!address){status.style.color="#ffb4ab";status.textContent="Enter your email address.";return;}button.disabled=true;try{const client=window.supabase.createClient("https://dhespshnubgthpkohucc.supabase.co","sb_publishable_vD2Tj1-HvFW-wGalBSIN6A_sKsO2w8c");const result=await client.auth.signInWithOtp({email:address,options:{emailRedirectTo:"https://vennnnvenven.github.io/Workout-running-dashboard/",shouldCreateUser:false}});if(result.error)throw result.error;status.textContent="Sign-in link request submitted. Check your inbox and spam folder."; }catch(error){status.style.color="#ffb4ab";status.textContent="Sign-in error: "+(error.message||String(error));}finally{button.disabled=false;}});})();
-</script><script>
-const sb=window.supabase?.createClient?.("https://dhespshnubgthpkohucc.supabase.co","sb_publishable_vD2Tj1-HvFW-wGalBSIN6A_sKsO2w8c",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})||null;
+const sb=window.supabase?.createClient?.("https://dhespshnubgthpkohucc.supabase.co","sb_publishable_vD2Tj1-HvFW-wGalBSIN6A_sKsO2w8c",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}})||null;
 const $=id=>document.getElementById(id),site="https://vennnnvenven.github.io/Workout-running-dashboard/";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>new Date(v).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
@@ -99,5 +97,36 @@ renderRunning();
 function show(s){if(s){$("login").classList.add("hidden");$("app").classList.remove("hidden");$("account").textContent=s.user.email||"Signed in";load()}else{$("app").classList.add("hidden");$("login").classList.remove("hidden")}}
 
 $("logout").onclick=async()=>{let {error}=await sb.auth.signOut();if(error)alert(error.message);else show(null)};
-if(sb){sb.auth.onAuthStateChange((e,s)=>show(s));sb.auth.getSession().then(({data,error})=>{if(error)note(error.message,true);show(data.session)}).catch(e=>note("Could not check your sign-in session: "+e.message,true))}else{note("Sign-in service did not load. Check your internet connection, then refresh this page.",true)}
+if(sb){
+ let receivedSessionEvent=false;
+ sb.auth.onAuthStateChange((event,session)=>{
+  if(session){receivedSessionEvent=true;show(session);}
+  else if(event==="SIGNED_OUT"){receivedSessionEvent=true;show(null);}
+ });
+ $("send").addEventListener("click",async()=>{
+  const address=$("email").value.trim();
+  if(!address){note("Enter your email address.",true);return;}
+  const button=$("send");button.disabled=true;note("Sending your secure sign-in link…");
+  try{
+   const {error}=await sb.auth.signInWithOtp({email:address,options:{emailRedirectTo:site,shouldCreateUser:false}});
+   if(error)throw error;
+   note("Sign-in link sent. Open it in this same browser if possible. Returning here should sign you in automatically.");
+  }catch(error){note("Sign-in error: "+(error.message||String(error)),true);}
+  finally{button.disabled=false;}
+ });
+ (async()=>{
+  try{
+   const {data,error}=await sb.auth.getSession();
+   if(error)throw error;
+   if(data.session)show(data.session);
+   else if(!receivedSessionEvent)show(null);
+   const hash=new URLSearchParams(location.hash.replace(/^#/,""));
+   const authError=hash.get("error_description")||hash.get("error");
+   if(authError)note("Sign-in could not be completed: "+authError,true);
+  }catch(error){note("Could not restore your sign-in session: "+(error.message||String(error)),true);}
+ })();
+}else{
+ $("send").disabled=true;
+ note("Sign-in service did not load. Check your internet connection, then refresh this page.",true);
+}
 </script></body></html>
