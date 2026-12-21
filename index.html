@@ -120,7 +120,7 @@ if(sb){
  $("verify-code").addEventListener("click",async()=>{
   const token=$("otp-code").value.trim();
   if(!pendingEmail){note("Enter your email and request a code first.",true);return;}
-  if(!/^\\d{6}$/.test(token)){note("Enter the six-digit code from your email.",true);return;}
+  if(!/^\d{6}$/.test(token)){note("Enter the six-digit code from your email.",true);return;}
   const button=$("verify-code");button.disabled=true;note("Verifying your code…");
   try{
    const {data,error}=await sb.auth.verifyOtp({email:pendingEmail,token,type:"email"});
@@ -130,7 +130,7 @@ if(sb){
   }catch(error){note("Code verification failed: "+(error.message||String(error)),true);}
   finally{button.disabled=false;}
  });
- $("otp-code").addEventListener("input",()=>{$("otp-code").value=$("otp-code").value.replace(/\\D/g,"").slice(0,6)});
+ $("otp-code").addEventListener("input",()=>{$("otp-code").value=$("otp-code").value.replace(/\D/g,"").slice(0,6)});
  sb.auth.onAuthStateChange((event,session)=>{
   if(session){receivedSessionEvent=true;show(session);}
   else if(event==="SIGNED_OUT"){receivedSessionEvent=true;show(null);}
