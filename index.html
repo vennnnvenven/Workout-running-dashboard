@@ -104,7 +104,7 @@ if(sb){
  button.addEventListener("click",async()=>{
   const address=$("email").value.trim();
   if(!address){note("Enter your email address.",true);$("email").focus();return;}
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(address)){note("Enter a valid email address.",true);$("email").focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)){note("Enter a valid email address.",true);$("email").focus();return;}
   button.disabled=true;note("Sending your sign-in link…");
   try{
    const {error}=await sb.auth.signInWithOtp({email:address,options:{emailRedirectTo:site,shouldCreateUser:false}});
